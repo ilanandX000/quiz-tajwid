@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz Interaktif Tajwid – Nun Mati/Tanwin dan Mim Mati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#12284C;--navy2:#1D3D70;--gold:#C9A24B;--goldl:#E6C672;--bg:#FBF6EA;--card:#FFFDF8;--ink:#1D2433;--mut:#5E6779;--line:#E6DCC3;--ok:#10904D;--okbg:#E7F6EE;--no:#CF2A44;--nobg:#FDEEF0;--hl:#F3EAD3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1730;--card:#14254A;--ink:#EEE9DB;--mut:#A9B2C3;--line:#2B4069;--ok:#4FCB8A;--okbg:#10382B;--no:#FF7C8F;--nobg:#42202B;--hl:#1B315E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1730;--card:#14254A;--ink:#EEE9DB;--mut:#A9B2C3;--line:#2B4069;--ok:#4FCB8A;--okbg:#10382B;--no:#FF7C8F;--nobg:#42202B;--hl:#1B315E;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;line-height:1.6}
+.ar{font-family:'Amiri','Traditional Arabic',serif;font-size:1.4em;line-height:1.7;unicode-bidi:isolate}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#FBF6EA;padding:26px 20px 28px;border-bottom:4px solid var(--gold)}
+header>div{max-width:640px;margin:0 auto}
+header p{color:var(--goldl);font-size:.82rem;font-weight:600;margin-bottom:4px}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:1.65rem;line-height:1.2}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.hide{display:none!important}
+h2{font-family:'Fraunces',Georgia,serif;font-size:1.2rem;color:var(--navy);margin-bottom:10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:var(--goldl)}}
+.lead{color:var(--mut);margin-bottom:16px}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input{width:100%;font:inherit;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 20px;cursor:pointer;background:var(--navy);color:#FBF6EA;width:100%;margin-top:18px;min-height:48px}
+.btn.alt{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{background:var(--gold);color:#12284C}:root:not([data-theme="light"]) .btn.alt{background:transparent;color:var(--goldl);border-color:var(--goldl)}}
+.meta{display:flex;justify-content:space-between;font-size:.85rem;font-weight:600;color:var(--mut);margin-bottom:8px}
+.bar{height:8px;background:var(--hl);border-radius:8px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .35s}
+.q{font-size:1.08rem;font-weight:600;line-height:1.55;margin-bottom:14px}
+.q .ar{font-size:1.5em;font-weight:400}
+.opts{display:grid;gap:10px;padding:0;list-style:none}
+.opt{font:inherit;text-align:left;width:100%;display:flex;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:52px}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.opt .t{flex:1}
+.opt .t .ar{font-size:1.55em}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nobg)}.opt.no b{background:var(--no);border-color:var(--no);color:#fff}
+.opt.dim{opacity:.55}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;border-left:5px solid}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}.fb.no{background:var(--nobg);border-color:var(--no)}
+.fb strong{display:block;margin-bottom:4px}
+.fb.ok strong{color:var(--ok)}.fb.no strong{color:var(--no)}
+.fb p{font-size:.95rem}
+.score{text-align:center;padding:6px 0 14px}
+.score .n{font-family:'Fraunces',Georgia,serif;font-size:4.2rem;font-weight:700;line-height:1;color:var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .score .n{color:var(--goldl)}}
+.score p{color:var(--mut)}
+.dots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.dots span{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+.dots .ok{background:var(--okbg);color:var(--ok);border:1.5px solid var(--ok)}.dots .no{background:var(--nobg);color:var(--no);border:1.5px solid var(--no)}
+.rev{margin-top:14px;font-size:.92rem}
+.rev li{padding:10px 0;border-top:1px solid var(--line);list-style:none}
+.rev b{color:var(--no)}
+.bar{margin-bottom:8px}
+.tm{font-weight:700;font-variant-numeric:tabular-nums;color:var(--navy)}
+.tm.warn{color:var(--no)}
+.tbar{height:5px;background:var(--hl);border-radius:5px;overflow:hidden;margin-bottom:18px}
+.tbar i{display:block;height:100%;width:100%;background:var(--ok)}
+.tbar.warn i{background:var(--no)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tm{color:var(--goldl)}:root:not([data-theme="light"]) .tm.warn{color:var(--no)}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div><p>Evaluasi E-Flipbook Mini Tajwid</p><h1>Quiz Interaktif Hukum Nun Mati/Tanwin dan Mim Mati</h1></div></header>
+<main>
+<section id="start" class="card">
+  <h2>Sebelum mulai</h2>
+  <p class="lead">Ada 10 soal pilihan ganda dengan urutan acak. Setiap soal dibatasi 30 detik. Pilih satu jawaban, lalu penjelasannya langsung muncul.</p>
+  <label for="nama">Nama</label><input id="nama" autocomplete="name" placeholder="Nama lengkap">
+  <label for="kelas">Kelas</label><input id="kelas" placeholder="Contoh: X.E1">
+  <button class="btn" id="go">Mulai quiz</button>
+</section>
+
+<section id="quiz" class="card hide">
+  <div class="meta"><span id="no"></span><span id="tm" class="tm" role="timer"></span><span id="sc"></span></div>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="tbar" id="tw"><i id="tb"></i></div>
+  <p class="q" id="qt"></p>
+  <ul class="opts" id="op"></ul>
+  <div id="fb" aria-live="polite"></div>
+  <button class="btn hide" id="nx">Soal berikutnya</button>
+</section>
+
+<section id="res" class="card hide">
+  <div class="score"><div class="n" id="rn"></div><h2 id="rt" style="margin:8px 0 2px"></h2><p id="rs"></p></div>
+  <div class="dots" id="dots"></div>
+  <ul class="rev" id="rev"></ul>
+  <button class="btn" id="again">Ulangi quiz</button>
+</section>
+</main>
+
+<script>
+const Q=[
+["Perhatikan kalimat berikut: مَنْ أَحْسَنُ. Hukum tajwid pada Nun Sukun bertemu huruf Hamzah (ء) adalah...",["Ikhfa Haqiqi","Izhar Halqi","Idgham Bighunnah","Iqlab"],1,"Hamzah adalah salah satu huruf Izhar Halqi (tenggorokan), sehingga Nun Sukun dibaca jelas tanpa dengung."],
+["Manakah di antara contoh kata berikut yang mengandung hukum bacaan Idgham Bighunnah?",["مِنْ لَدُنْ","سَمِيعٌ عَلِيمٌ","مَنْ يَعْمَلْ","أَنْعَمْتَ"],2,"Nun Sukun bertemu dengan huruf Ya (ي) yang merupakan salah satu huruf Idgham Bighunnah (ي-ن-م-و) disertai dengung."],
+["Bagaimana cara melafalkan hukum bacaan Idgham Bilaghunnah?",["Nun sukun atau tanwin dibaca jelas di tenggorokan","Nun sukun atau tanwin diganti menjadi suara huruf mim","Nun sukun atau tanwin dibaca samar-samar dengan dengung","Nun sukun atau tanwin dimasukkan ke huruf berikutnya tanpa suara dengung"],3,"“Bilaghunnah” berarti tanpa dengung, dengan huruf pelebur khusus yaitu Lam (ل) dan Ra (ر)."],
+["Ketika ada Nun Sukun atau Tanwin bertemu dengan huruf Ba (ب), maka hukum bacaannya adalah Iqlab. Bagaimana cara melafalkannya?",["Membuang suara nun dan menggantinya dengan suara huruf mim yang disertai dengung","Mendengungkan suara nun sukun dengan jelas sepanjang 2 harakat","Membaca huruf ba dengan pantulan (qolqolah)","Menyamarkan suara nun sukun di dekat huruf ba tanpa mengubahnya menjadi mim"],0,"Secara istilah, Nun Sukun/Tanwin dilebur menjadi suara Mim (مْ) yang disamarkan dengan dengung 2 harakat saat bertemu Ba."],
+["Berapa jumlah huruf Ikhfa Haqiqi dalam ilmu tajwid?",["6 huruf","4 huruf","15 huruf","28 huruf"],2,"Huruf Ikhfa Haqiqi berjumlah 15 huruf (ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك)."],
+["Perhatikan potongan ayat dari QS. Al-Ikhlas ayat 3: لَمْ يَلِدْ. Hukum tajwid pada Mim mati (مْ) yang bertemu dengan huruf Ya (ي) adalah...",["Ikhfa Syafawi","Idgham Mimi","Izhar Syafawi","Idgham Bighunnah"],2,"Mim mati bertemu huruf Ya (selain Mim dan Ba) dibaca jelas (izhar) di bibir (syafawi)."],
+["Ketika Mim Mati (مْ) bertemu dengan huruf Mim (م), hukum bacaannya disebut Idgham Mimi (Mutamatsilain Shaghir). Bagaimana cara melafalkannya?",["Dibaca jelas tanpa dengung di bibir","Dimasukkan ke huruf mim kedua disertai dengung sepanjang 2 harakat","Dibaca samar seperti suara huruf nun","Dipantulkan dengan kuat karena bertemu huruf kembar"],1,"Peleburan dua huruf mim yang sama (idgham mutamatsilain) wajib disertai suara dengung (ghunnah)."],
+["Manakah di bawah ini contoh kalimat yang menerapkan hukum Ikhfa Syafawi?",["لَهُمْ جَنَّاتٌ","أَمْ لَمْ تُنْذِرْهُمْ","عَلَيْهِمْ مُؤْصَدَةٌ","تَرْمِيهِمْ بِحِجَارَةٍ"],3,"Mim mati (مْ) bertemu dengan huruf Ba (ب) sehingga dibaca samar dengan dengung (Ikhfa Syafawi)."],
+["Perhatikan potongan ayat: مَنْ عَمِلَ صَالِحًا. Hukum tajwid yang terdapat pada “مَنْ عَمِلَ” adalah...",["Ikhfa Haqiqi, karena Nun Sukun bertemu huruf Ain","Izhar Halqi, karena Nun Sukun bertemu huruf Ain (ع)","Idgham Bighunnah, karena Nun Sukun bertemu huruf Ain","Iqlab, karena Nun Sukun bertemu huruf Ain"],1,"Huruf Ain (ع) adalah salah satu dari 6 huruf Izhar Halqi, sehingga Nun Sukun dibaca jelas."],
+["Apa perbedaan mendasar antara Ikhfa Haqiqi dan Ikhfa Syafawi dari segi huruf penyebabnya?",["Ikhfa Haqiqi pada Mim Mati bertemu Ba, sedangkan Ikhfa Syafawi pada Nun Sukun bertemu 15 huruf","Ikhfa Haqiqi tidak menggunakan dengung, sedangkan Ikhfa Syafawi wajib dengung","Keduanya memiliki huruf penyebab yang sama persis","Ikhfa Haqiqi pada Nun Sukun/Tanwin bertemu 15 huruf tertentu, sedangkan Ikhfa Syafawi pada Mim Mati bertemu huruf Ba (ب)"],3,"Perbedaan utamanya terletak pada objek yang disamarkan (Nun Sukun/Tanwin vs Mim Mati) beserta huruf setelahnya."]
+];
+const L="ABCD",$=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const fmt=s=>esc(s).replace(/[\u0600-\u06FF]+(?:\s+[\u0600-\u06FF]+)*/g,m=>`<span class="ar" dir="rtl">${m}</span>`);
+const LIMIT=30;let i=0,score=0,res=[],picked=false,order=[],timer=null,endAt=0;
+const shuffle=a=>{a=a.slice();for(let n=a.length-1;n>0;n--){const m=Math.floor(Math.random()*(n+1));[a[n],a[m]]=[a[m],a[n]]}return a};
+function stopTimer(){clearInterval(timer);timer=null}
+function tick(){const ms=Math.max(0,endAt-Date.now()),left=Math.ceil(ms/1000);$("tm").textContent=`${left} detik`;$("tb").style.width=(ms/(LIMIT*1000)*100)+"%";$("tm").classList.toggle("warn",left<=10);$("tw").classList.toggle("warn",left<=10);if(ms<=0)timeUp()}
+function startTimer(){stopTimer();endAt=Date.now()+LIMIT*1000;tick();timer=setInterval(tick,250)}
+function show(id){["start","quiz","res"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
+function render(){
+  const [q,o]=Q[order[i]];picked=false;startTimer();
+  $("no").textContent=`Soal ${i+1} dari ${Q.length}`;$("sc").textContent=`Benar: ${score}`;
+  $("pb").style.width=(i/Q.length*100)+"%";
+  $("qt").innerHTML=fmt(q);$("fb").innerHTML="";$("nx").classList.add("hide");
+  $("nx").textContent=i===Q.length-1?"Lihat hasil":"Soal berikutnya";
+  $("op").innerHTML=o.map((t,k)=>`<li><button class="opt" data-k="${k}"><b>${L[k]}</b><span class="t">${fmt(t)}</span></button></li>`).join("");
+}
+$("op").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b||picked)return;picked=true;
+  answer(+b.dataset.k);
+});
+function answer(k){
+  stopTimer();picked=true;const [,o,a,ex]=Q[order[i]],good=k===a;
+  if(good)score++;res.push(good);
+  document.querySelectorAll(".opt").forEach((x,n)=>{x.disabled=true;if(n===a)x.classList.add("ok");else if(n===k)x.classList.add("no");else x.classList.add("dim")});
+  $("sc").textContent=`Benar: ${score}`;
+  $("fb").innerHTML=`<div class="fb ${good?"ok":"no"}"><strong>${good?"Jawaban benar":(k<0?"Waktu habis. ":"Belum tepat. ")+"Jawaban yang benar: "+L[a]}</strong><p>${fmt(ex)}</p></div>`;
+  $("pb").style.width=((i+1)/Q.length*100)+"%";
+  $("nx").classList.remove("hide");$("nx").focus();
+}
+function timeUp(){if(!picked)answer(-1)}
+$("nx").onclick=()=>{i++;i<Q.length?render():finish()};
+function finish(){
+  stopTimer();
+  const nama=$("nama").value.trim(),kelas=$("kelas").value.trim(),nilai=Math.round(score/Q.length*100);
+  $("rn").textContent=nilai;
+  $("rt").textContent=nilai>=80?"Bagus sekali!":nilai>=60?"Sudah baik, terus berlatih":"Ayo pelajari lagi materinya";
+  $("rs").textContent=`${nama?nama+(kelas?" · "+kelas:"")+" menjawab ":"Anda menjawab "}${score} dari ${Q.length} soal dengan benar.`;
+  $("dots").innerHTML=res.map((g,n)=>`<span class="${g?"ok":"no"}" title="Soal ${n+1}">${n+1}</span>`).join("");
+  const wrong=res.map((g,n)=>{if(g)return "";const R=Q[order[n]];return `<li><b>Soal ${n+1}.</b> ${fmt(R[0])}<br>Jawaban benar: ${L[R[2]]}. ${fmt(R[1][R[2]])}</li>`}).join("");
+  $("rev").innerHTML=wrong?`<li style="border:0;font-weight:700">Soal yang perlu diulang</li>`+wrong:"";
+  show("res");
+}
+$("go").onclick=()=>{i=0;score=0;res=[];order=shuffle(Q.map((_,n)=>n));render();show("quiz")};
+$("again").onclick=()=>{i=0;score=0;res=[];order=shuffle(Q.map((_,n)=>n));render();show("quiz")};
+</script>
+</body>
+</html>
